@@ -46,9 +46,11 @@ export default function LoginPage() {
       }
 
       router.push("/");
-    } catch (error) {
+    } 
+    catch (error) {
       setError(error.message || "Something went wrong. Please try again.");
-    } finally {
+    } 
+    finally {
       setLoading(false);
     }
   };
