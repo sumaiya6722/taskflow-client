@@ -26,7 +26,7 @@ export default function ProtectedRoutes ({children}:ProtectedRoutesProps){
     return <div className='p-10 text-center'>Checking Authentication......</div>
   }
 
-  if(!session){
+  if(!session?.user){
     return null;
   }
 

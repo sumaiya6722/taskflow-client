@@ -1,24 +1,30 @@
-
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { authClient } from "../../lib/auth-client.js";
+import { authClient } from "../../lib/auth-client";
 import Link from "next/link";
+import type { ChangeEvent, SubmitEvent } from "react";
+
+
+interface LoginFormData {
+  email:string,
+  password:string
+}
 
 export default function LoginPage() {
   const router = useRouter();
 
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<LoginFormData>({
     email: "",
     password: "",
   });
 
   // Handle input changes
-  const handleChange = (e) => {
+  const handleChange = (e:ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
 
     setFormData((prev) => ({
@@ -28,7 +34,7 @@ export default function LoginPage() {
   };
 
   // Handle login submission
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e:SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setError(null);
@@ -47,8 +53,12 @@ export default function LoginPage() {
 
       router.push("/");
     } 
-    catch (error) {
-      setError(error.message || "Something went wrong. Please try again.");
+    catch (error:unknown) {
+      if (error instanceof Error){
+        setError(error.message);
+      }else{
+        setError("Something went wrong. Please try again.")
+      }
     } 
     finally {
       setLoading(false);
