@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
 
 
@@ -40,7 +40,7 @@ export default function NewTaskPage() {
   };
 
   // Handle form submission
-  const handleSubmitForm = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmitForm = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setLoading(true);
@@ -68,6 +68,7 @@ export default function NewTaskPage() {
       }
 
       router.push("/dashboard/tasks");
+      
     } catch (err) {
       if (err instanceof Error) {
         setError(err.message);
@@ -173,7 +174,7 @@ export default function NewTaskPage() {
             disabled={loading}
             className="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
           >
-            {loading ? "Creating Task..." : "Create Task"}
+            {loading ? "Creating Task very soon..." : "Create Task"}
           </button>
 
         </form>
